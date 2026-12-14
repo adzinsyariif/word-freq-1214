@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const inDir = process.env.INPUT_DIR || '/input';
-const outDir = process.env.OUTPUT_DIR || '/output';
+const inDir = process.env.MAKEFUN_INPUT_DIR || process.env.INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || '/output';
 const name = readdirSync(inDir).find((f) => f.endsWith('.in')) || '';
 const buf = readFileSync(inDir + '/' + name);
 const n = buf.length;
